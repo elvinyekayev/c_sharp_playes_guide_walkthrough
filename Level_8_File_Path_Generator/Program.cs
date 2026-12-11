@@ -1,0 +1,51 @@
+﻿Console.Title = "File Path Generator";
+
+Console.ForegroundColor = ConsoleColor.Cyan;
+Console.WriteLine("======== FILE PATH GENERATOR ========");
+Console.ResetColor();
+Console.Write("Enter drive letter:");
+string driveLetter = Console.ReadLine() ?? "";
+Console.Write("Enter User Name:");
+string userName = Console.ReadLine() ?? "";
+Console.Write("Enter folder name:");
+string folderName = Console.ReadLine() ?? "";
+Console.Write("Enter project name:");
+string projectName = Console.ReadLine() ?? "";
+Console.Write("Enter file name:");
+string fileName = Console.ReadLine() ?? "";
+Console.Write("Enter file extension:");
+string fileExtension = Console.ReadLine() ?? "";
+
+string userDirectory = $@"{driveLetter}:\Users\{userName}";
+string folderPath = $@"{userDirectory}\{folderName}";
+string projectDirectory = $@"{folderPath}\{projectName}";
+string fullFilePath = $@"{projectDirectory}\{fileName}.{fileExtension}";
+string backupFilePath = $@"{projectDirectory}\{fileName}_backup.{fileExtension}";
+
+Console.ForegroundColor = ConsoleColor.Yellow;
+Console.WriteLine("========GENERATED PATHS========");
+Console.ResetColor();
+Console.WriteLine("User Directory:");
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine(userDirectory);
+Console.ResetColor();
+Console.WriteLine("Folder Path:");
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine(folderPath);
+Console.ResetColor();
+Console.WriteLine("Project Directory:");
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine(projectDirectory);
+Console.ResetColor();
+Console.WriteLine("Full File Path:");
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine(fullFilePath);
+Console.ResetColor();
+Console.WriteLine("Backup File Path:");
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine(backupFilePath);
+Console.ResetColor();
+Console.WriteLine("Press any key to exit...");
+Console.ReadKey(true);
+Console.Beep();
+
