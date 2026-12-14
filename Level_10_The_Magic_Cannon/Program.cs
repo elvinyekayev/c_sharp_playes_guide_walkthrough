@@ -21,7 +21,7 @@ for (int i = 1; i <= 100; i++)
 	}
 	else
 	{
-		Console.WriteLine(i);
+		Console.WriteLine($"{i}: Normal");
 	}
-
 }
+
