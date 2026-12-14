@@ -1,35 +1,92 @@
-﻿Console.Title = "Player Statistics Dashboard";
+string title = "Player Statistics Dashboard";
+Console.Title = title;
 
-Console.WriteLine("Enter the player name");
+Console.Write("Enter the player name: ");
 string playerName = Console.ReadLine() ?? "";
+Console.Write("Enter the player level:");
+int playerLevel = Convert.ToInt32(Console.ReadLine());
+Console.Write("Enter the current health:");
+int currentHealth = Convert.ToInt32(Console.ReadLine());
+Console.Write("Enter the maximum health:");
+int maximumHealth = Convert.ToInt32(Console.ReadLine());
+Console.Write("Enter the current experience:");
+int currentXP = Convert.ToInt32(Console.ReadLine());
+Console.Write("Enter the required experience:");
+int requiredXP = Convert.ToInt32(Console.ReadLine());
+Console.Write("Enter the gold count:");
+decimal gold = Convert.ToDecimal (Console.ReadLine());
+Console.Write("Enter the total battles:");
+int totalBattles = Convert.ToInt32(Console.ReadLine());
+Console.Write("Enter the won battles:");
+int wonBattles = Convert.ToInt32(Console.ReadLine());
 
-Console.WriteLine("Enter the player level");
-string playerLevel = Console.ReadLine() ?? "";
 
-Console.WriteLine("Enter the Current Health");
-int currentHealth = Convert.ToInt32(Console.ReadLine() ?? "");
+double healthPercentage = (double)currentHealth / maximumHealth;
+double xpProgress = (double)currentXP / requiredXP;
+int remainingXP = requiredXP - currentXP;
+int lostBattles = totalBattles - wonBattles;
+double winRate = (double)wonBattles / totalBattles;
 
-Console.WriteLine("Enter the Maximum Health");
-int maximumHealth = Convert.ToInt32(Console.ReadLine() ?? "");
+Console.WriteLine("\n");
+Console.ForegroundColor = ConsoleColor.Cyan;
+Console.WriteLine(title.ToUpper().PadLeft(title.Length + (42 - title.Length) / 2));
+Console.WriteLine("------------------------------------------");
 
-Console.WriteLine("Enter the Current Experience");
-int currentExperience = Convert.ToInt32(Console.ReadLine() ?? "");
+Console.ResetColor();
+Console.Write($"{"Player Name", -25}: ");
+Console.ForegroundColor = ConsoleColor.Yellow;
+Console.WriteLine($"{playerName, 15}");
+Console.ResetColor();
+Console.Write($"{"Player Level", -25}: ");
+Console.ForegroundColor = ConsoleColor.Yellow;
+Console.WriteLine($"{playerLevel, 15:D3}");
+Console.ResetColor();
+Console.Write($"{"Gold", -25}: ");
+Console.ForegroundColor = ConsoleColor.Yellow;
+Console.WriteLine($"{gold, 15:N2}");
 
-Console.WriteLine("Enter the Required Experience");
-int requiredExperience = Convert.ToInt32(Console.ReadLine() ?? "");
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine("\nHEALTH & EXPERIENCE");
+Console.WriteLine("------------------------------------------");
+Console.ResetColor();
+Console.Write($"{"Health",-25}: ");
+Console.ForegroundColor= ConsoleColor.Green;
+Console.WriteLine($"{$"{currentHealth} / {maximumHealth}",15}");
+Console.ResetColor();
+Console.Write($"{"Health Percentage",-25}: ");
+Console.ForegroundColor= ConsoleColor.Green;
+Console.WriteLine($"{healthPercentage,15:P2}");
+Console.ResetColor();
+Console.Write($"{"Experience",-25}: ");
+Console.ForegroundColor= ConsoleColor.Green;
+Console.WriteLine($"{$"{currentXP} / {requiredXP}",15}");
+Console.ResetColor();
+Console.Write($"{"XP Progress",-25}: ");
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine($"{xpProgress,15:0.00%}");
+Console.ResetColor();
+Console.Write($"{"Remaining XP",-25}: ");
+Console.ForegroundColor= ConsoleColor.Green;
+Console.WriteLine($"{remainingXP,15:N0}");
 
-Console.WriteLine("Enter the Gold count");
-decimal gold = Convert.ToDecimal( Console.ReadLine() ?? "");
+Console.ForegroundColor= ConsoleColor.Cyan;
+Console.WriteLine("\nBATTLE STATISTICS");
+Console.WriteLine("------------------------------------------");
+Console.ResetColor();
+Console.Write($"{"Total Battles",-25}: ");
+Console.WriteLine($"{totalBattles,15}");
+Console.Write($"{"Won Battles",-25}: ");
+Console.ForegroundColor= ConsoleColor.Green;
+Console.WriteLine($"{wonBattles,15}");
+Console.ResetColor();
+Console.Write($"{"Lost Battles",-25}: ");
+Console.ForegroundColor= ConsoleColor.Red;
+Console.WriteLine($"{lostBattles,15}");
+Console.ResetColor();
+Console.Write($"{"Win Rate",-25}: ");
+Console.ForegroundColor= ConsoleColor.Yellow;
+Console.WriteLine($"{winRate,15:P2}");
 
-Console.WriteLine("Enter the Total Battles");
-int totalBatles = Convert.ToInt32(Console.ReadLine() ?? "");
-
-Console.WriteLine("Enter the Won Battles");
-int wonBatles = Convert.ToInt32(Console.ReadLine() ?? "");
-
-decimal healthPercentage = (decimal)currentHealth / maximumHealth * 100;
-decimal experiencePercentage = (decimal)currentExperience / requiredExperience * 100;
-int remainingExperience = requiredExperience - currentExperience;
-int lostBattles = totalBatles - wonBatles;
-decimal winRate = (decimal)wonBatles / totalBatles * 100;
-
+Console.ResetColor();
+Console.WriteLine("\nPress any key to exit...");
+Console.ReadKey(true);
