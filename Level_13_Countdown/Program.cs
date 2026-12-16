@@ -2,9 +2,11 @@
 
 CountdownNumber(number);
 
-void CountdownNumber(int number){
+void CountdownNumber(int number)
+{
 	if (number < 1)
 		return;
 	Console.WriteLine(number);
-	 CountdownNumber(number - 1);
+	CountdownNumber(number - 1);
 }
+
