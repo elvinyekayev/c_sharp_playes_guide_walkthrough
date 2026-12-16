@@ -1,6 +1,30 @@
 ﻿
 int secretNumber = AskForNumberInRange("User 1, enter a number between 0 and 100: ", 0, 100);
 
+Console.Clear();
+
+int guess = AskForNumber("User 2, try to guess the number!");
+
+do
+{
+	if (guess < secretNumber)
+	{
+		Console.Write("Too low! ");
+		guess = AskForNumber("Try again");
+	}
+	else if (guess > secretNumber)
+	{
+		Console.Write("Too high! ");
+		guess = AskForNumber("Try again");
+	}
+	else
+	{
+		Console.WriteLine($"Congratulations! You guessed the number {secretNumber}!\n\n");
+		break;
+	}
+} while (true);
+
+
 int AskForNumberInRange(string prompt, int min, int max)
 {
 	int number;
@@ -15,28 +39,11 @@ int AskForNumberInRange(string prompt, int min, int max)
 	}
 }
 
-Console.Clear();
-Console.WriteLine("User 2. Guess the number");
+int AskForNumber(string text)
+{
+	Console.WriteLine($"{text}: ");
 
-string result = AskForNumber();
-
-Console.WriteLine(result);
-
-string AskForNumber(){
-do{
-		int guess = int.Parse(Console.ReadLine());
-		if (guess < secretNumber)
-		{
-			Console.WriteLine("Too low! Try again.");
-		}
-		else if (guess > secretNumber)
-		{
-			Console.WriteLine("Too high! Try again.");
-		}
-		else
-		{
-			return"Congratulations! You've guessed the number!";
-		}
-	} while (true);
+	return Convert.ToInt32(Console.ReadLine());
 }
+
 
