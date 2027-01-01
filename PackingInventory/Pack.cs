@@ -1,0 +1,52 @@
+﻿namespace PackingInventory
+{
+    internal class Pack
+    {
+        public string Name { get; }
+        private readonly InventoryItem[] _items;
+        public int MaxCount { get; }
+        public double MaxWeight { get; }
+        public double MaxVolume { get; }
+        public int CurrentCount { get; private set; }
+        public double CurrentWeight { get; private set; }
+        public double CurrentVolume { get; private set; }
+
+        public Pack(int maxCount, double maxWeight, double maxVolume)
+        {
+            Name = "Pack";
+            MaxCount = maxCount;
+            MaxWeight = maxWeight;
+            MaxVolume = maxVolume;
+            _items = new InventoryItem[maxCount];
+        }
+
+        public bool Add(InventoryItem item)
+        {
+            if (CurrentCount >= MaxCount) return false;
+            if (CurrentWeight + item.Weight > MaxWeight) return false;
+            if (CurrentVolume + item.Volume > MaxVolume) return false;
+
+            _items[CurrentCount] = item;
+            CurrentCount++;
+            CurrentWeight += item.Weight;
+            CurrentVolume += item.Volume;
+
+            return true;
+        }
+
+        public override string ToString()
+        {
+            if (CurrentCount == 0)
+                return $"{Name} containing nothing.";
+            string packContents = $"{Name} containing ";
+            for (int i = 0; i < CurrentCount; i++)
+            {
+                if (i > 0)
+                    packContents += ", ";
+
+                packContents += _items[i].ToString();
+            }
+            return packContents;
+        }
+    }
+}

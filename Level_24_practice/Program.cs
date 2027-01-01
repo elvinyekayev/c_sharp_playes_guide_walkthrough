@@ -1,30 +1,60 @@
-﻿Truck truck = new Truck();
+﻿//Truck truck = new Truck();
 
-truck.TopSpeed = 100;
-truck.CargoCapasity = 2;
-truck.Drive();
+//truck.TopSpeed = 100;
+//truck.CargoCapasity = 2;
+//truck.Drive();
 
-Console.WriteLine(truck.ToString());
+//Console.WriteLine(truck.ToString());
 
-class Vehicle
+//class Vehicle
+//{
+//    public int TopSpeed { get; set; }
+
+//    public void Drive()
+//    {
+//        Console.WriteLine("Diriving...");
+//    }
+//}
+
+//class Truck : Vehicle
+//{
+//    public int CargoCapasity { get; set; }
+//}
+
+//class Tank : Vehicle
+//{
+//    public void Fire()
+//    {
+//        Console.WriteLine("Firing..");
+//    }
+//}
+
+Animal firstAnimal = new Dog();
+Animal secondAnimal = new Cat();
+
+firstAnimal.MakeSound();
+secondAnimal.MakeSound();
+
+class Animal
 {
-    public int TopSpeed { get; set; }
-
-    public void Drive()
+    public virtual void MakeSound()
     {
-        Console.WriteLine("Diriving...");
+        Console.WriteLine("Anumal sound.");
     }
 }
 
-class Truck : Vehicle
+class Dog : Animal
 {
-    public int CargoCapasity { get; set; }
+    public override void MakeSound()
+    {
+    Console.WriteLine("Woof.");
+    }
 }
 
-class Tank : Vehicle
+class Cat : Animal
 {
-    public void Fire()
-    {
-        Console.WriteLine("Firing..");
+    public override void MakeSound() {
+        Console.WriteLine("Miow");
     }
+
 }
